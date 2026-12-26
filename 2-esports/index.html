@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>轉換｜繁化姬（第三方網頁版）</title>
+<meta name="description" content="使用繁化姬 API 的第三方網頁介面：繁簡轉換、用詞本地化與差異比較。">
+<link rel="icon" type="image/svg+xml" href="../shared/favicon.svg">
+<link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem('fh-2-esports-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true"><defs>
+<symbol id="wm" viewBox="0 100 3240 830"><g transform="translate(176 0) skewX(-11)"><path d="M845 767Q929 776 1015 776Q940 842 900 910Q793 881 740 864Q687 846 628 815V861Q628 878 614 888Q600 897 546 903Q492 909 378 908Q378 905 377 883Q376 861 364 839Q328 857 290 870Q251 883 185 901L154 910Q115 845 39 776Q175 778 302 753Q224 755 49 757Q49 696 46 656Q149 662 306 664Q165 637 101 625L208 571L221 574Q211 557 204 547Q197 537 184 527L175 552L38 535Q66 477 80 430H50V340H86Q42 291 0 265Q53 239 84 208Q114 178 126 133H266Q262 146 261 150H563V262Q598 203 593 131H741L738 165H985V300H919Q906 354 882 396Q933 408 1003 408Q970 456 958 493Q945 530 937 578Q850 554 784 511Q754 535 714 550Q674 565 613 575L636 586Q568 610 493 633L517 639Q570 622 631 600Q692 577 752 554Q758 552 798 537L895 596Q782 633 675 664L781 662Q767 642 765 640L936 620Q957 649 969 678Q981 707 991 743ZM207 265 199 278H527V308Q547 287 561 265ZM581 362V425Q591 426 608 426Q645 426 670 417L645 394L720 316Q744 334 756 342Q765 324 772 300H697Q668 367 624 406Q605 382 581 362ZM550 340Q546 338 540 334Q534 331 527 328Q526 332 526 340ZM251 357Q253 341 253 333H223L222 357ZM386 357 387 333H359Q359 341 357 357ZM214 412Q213 420 209 436H239Q241 430 242 424Q243 418 244 412ZM350 412 346 436 375 437Q379 418 380 412ZM547 430H519L518 438Q529 439 550 439ZM581 561Q580 553 576 528Q571 503 565 480Q559 458 551 439Q537 461 532 476Q528 492 525 519Q509 517 501 517V518Q496 539 470 556Q503 546 528 536ZM248 516Q300 516 322 514Q344 513 352 508Q246 506 191 506Q188 514 187 516ZM251 580 337 597Q363 590 421 572Q379 577 251 580ZM818 742Q792 742 706 744Q771 757 823 764Q822 759 818 742ZM628 795Q636 784 643 777Q649 770 656 762Q662 754 668 745Q642 745 628 746ZM434 805V750L391 751Q412 782 430 796L399 818Q420 818 427 816Q434 813 434 805Z"/><path d="M1460 137Q1452 210 1434 284Q1417 358 1393 419V905H1168V664Q1132 686 1094 706Q1087 622 1075 562Q1063 503 1029 437Q1073 428 1101 411Q1129 394 1158 357Q1180 329 1196 273Q1212 217 1218 136ZM2029 517 2032 574Q2036 664 2036 694Q2036 763 2024 805Q2013 847 1981 870Q1949 893 1890 895Q1866 896 1784 896Q1691 896 1644 895Q1497 891 1497 790V138H1735V250Q1928 225 2036 199Q2023 260 2023 336Q2023 359 2025 401L2026 428Q1939 440 1735 462V635Q1735 660 1740 667Q1746 674 1759 674Q1795 674 1806 668Q1818 662 1818 648Q1818 568 1811 477Q1901 501 2029 517Z"/><path d="M3013 166V267H2619V779H3028V879H2480V166ZM2749 240H2881V426H2749ZM2752 617H2884V832H2752ZM2766 463V580H2864V463ZM2645 377H2992V666H2645ZM2080 578 2166 502Q2200 529 2242 561Q2284 592 2327 624Q2369 657 2406 687Q2443 717 2467 741L2374 831Q2352 806 2316 774Q2281 743 2240 709Q2199 675 2158 641Q2116 607 2080 578ZM2080 578Q2095 536 2108 484Q2122 431 2134 373Q2146 315 2154 256Q2163 197 2167 143L2303 149Q2297 206 2286 268Q2275 330 2262 391Q2249 453 2234 510Q2219 566 2204 613ZM2306 252H2437V370Q2437 429 2428 498Q2420 567 2392 639Q2364 712 2308 780Q2252 849 2158 906Q2147 894 2130 878Q2113 863 2094 849Q2075 835 2060 826Q2144 777 2194 719Q2243 660 2267 598Q2291 536 2298 477Q2306 418 2306 370ZM2064 308Q2117 306 2183 304Q2250 302 2323 298Q2396 295 2468 292V390Q2367 396 2263 402Q2160 408 2077 412Z" stroke="currentColor" stroke-width="40" stroke-linejoin="round"/></g></symbol>
+<symbol id="i-file" viewBox="0 0 20 20"><path d="M2.5 16V4h5l2 2.5h8V16z"/></symbol>
+<symbol id="i-clear" viewBox="0 0 20 20"><path d="M3.5 5.5h13M7.5 5V3h5v2M5.5 6l1 11h7l1-11"/></symbol>
+<symbol id="i-full" viewBox="0 0 20 20"><path d="M3 8V3h5M17 12v5h-5M3 3l5.5 5.5M17 17l-5.5-5.5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 20 20"><path d="M7 7h10v10H7zM13 7V3H3v10h4"/></symbol>
+<symbol id="i-down" viewBox="0 0 20 20"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M3 17h14"/></symbol>
+<symbol id="i-cam" viewBox="0 0 20 20"><path d="M2.5 6H6l1.5-2.5h5L14 6h3.5v10.5h-15z"/><circle cx="10" cy="11" r="3"/></symbol>
+<symbol id="i-x" viewBox="0 0 20 20"><path d="m4.5 4.5 11 11M15.5 4.5l-11 11"/></symbol>
+<symbol id="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.4"/><path d="M10 1.8v2.6M10 15.6v2.6M1.8 10h2.6M15.6 10h2.6M4.2 4.2 6 6M14 14l1.8 1.8M15.8 4.2 14 6M6 14l-1.8 1.8"/></symbol>
+<symbol id="i-moon" viewBox="0 0 20 20"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></symbol>
+</defs></svg>
+
+<a class="skip" href="#text-input" id="skip">跳到輸入框</a>
+<header class="top" id="top"><div class="bar">
+  <a class="brand" href="#tab-convert-main" aria-label="繁化姬，第三方網頁版，回到轉換"><svg class="wm" aria-hidden="true"><use href="#wm"/></svg><span>第三方<i>網頁版</i></span></a>
+  <nav id="nav" aria-label="主要分頁"></nav>
+  <div class="tools">
+    <a class="doc" href="https://docs.zhconvert.org" target="_blank" rel="noopener">說明文件</a>
+    <button class="btn red save" type="button" data-action="save-settings" id="save-top" hidden>儲存設定</button>
+    <button class="ib" type="button" id="theme"><svg aria-hidden="true"><use href="#i-sun"/></svg></button>
+  </div>
+</div></header>
+<div class="dock" id="dock" inert><div class="dock-in" id="dock-in" role="group" aria-label="切換轉換模式"></div></div>
+
+<main id="main">
+<div id="page-main">
+  <h1 class="vh">繁化姬繁簡轉換</h1>
+  <section class="stage" id="stage" data-view="in" aria-label="轉換">
+    <div class="art" id="art" aria-hidden="true"></div>
+    <div class="vtabs" role="group" aria-label="切換原文與結果"><button type="button" data-view="in" aria-pressed="true">原文</button><button type="button" data-view="out" aria-pressed="false">結果</button></div>
+    <div class="pane pane-in pl" id="pane-in">
+      <div class="ph"><h2 id="h-in">原文</h2><div class="pa">
+        <button class="btn sm" type="button" id="open-sample" aria-expanded="false" aria-controls="samples">範例</button>
+        <button class="btn sm" type="button" id="open-file" aria-label="開啟檔案" title="開啟檔案"><svg aria-hidden="true"><use href="#i-file"/></svg><span>開啟檔案</span></button>
+        <button class="btn sm" type="button" data-action="clear" aria-label="清空" title="清空"><svg aria-hidden="true"><use href="#i-clear"/></svg><span>清空</span></button>
+        <button class="ib" type="button" data-action="fullscreen-input" aria-label="原文全螢幕" title="全螢幕"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
+        <input type="file" id="file" hidden></div></div>
+      <div class="scr" id="scr-in"><div class="stack"><div class="mir" id="mir-in" aria-hidden="true"></div><textarea id="text-input" aria-labelledby="h-in" placeholder="貼上文字，或把檔案拖進來" spellcheck="false" autocomplete="off"></textarea></div></div>
+      <div class="samples" id="samples"></div>
+      <div class="pf" id="foot-in"></div>
+      <div class="dropmsg" aria-hidden="true">放開就會載入</div>
+    </div>
+    <div class="keys" id="keys" role="group" aria-label="轉換模式，按下就會轉換"></div>
+    <div class="pane pane-out pl" id="pane-out">
+      <div class="ph"><h2 id="h-out">結果</h2><div class="pa" id="out-act">
+        <button class="btn sm" type="button" data-action="download" aria-label="下載" title="下載"><svg aria-hidden="true"><use href="#i-down"/></svg><span>下載</span></button>
+        <button class="btn sm red" type="button" data-action="copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>複製結果</span></button>
+        <button class="ib" type="button" data-action="fullscreen-output" aria-label="結果全螢幕" title="全螢幕"><svg aria-hidden="true"><use href="#i-full"/></svg></button></div></div>
+      <div class="scr" id="scr-out"><div class="stack"><div class="mir" id="mir-out" aria-hidden="true"></div><textarea id="text-output" aria-labelledby="h-out" spellcheck="false" autocomplete="off"></textarea></div></div>
+      <div class="void" id="void"></div>
+      <div class="busy" id="busy" hidden><b>轉換中</b><i class="run" aria-hidden="true"></i></div>
+      <div class="pf" id="foot-out"></div>
+    </div>
+  </section>
+  <div class="readout" id="readout"></div>
+
+  <div class="in flow" id="flow-main">
+    <section id="styles" class="styles" aria-labelledby="h-styles" hidden></section>
+    <section id="convert-summary" class="pl sum" aria-labelledby="h-sum" hidden></section>
+    <div class="duo" id="duo" hidden>
+      <section class="diff" id="diff" aria-labelledby="h-diff">
+        <div class="sh"><h2 id="h-diff">差異比較</h2><div class="pa">
+          <button class="btn sm" type="button" data-action="screenshot"><svg aria-hidden="true"><use href="#i-cam"/></svg><span>截圖</span></button>
+          <button class="ib" type="button" data-action="fullscreen-diff" aria-label="差異比較全螢幕" title="全螢幕"><svg aria-hidden="true"><use href="#i-full"/></svg></button></div></div>
+        <div class="seg" id="tpl" role="group" aria-label="差異比較樣板"></div>
+        <div id="diff-note" class="note"></div>
+        <div id="diff-container"></div>
+      </section>
+      <section class="pairs" id="pairs" aria-labelledby="h-pairs"></section>
+    </div>
+    <section id="forms" class="forms" aria-labelledby="h-forms" hidden></section>
+    <details id="api" class="api" hidden><summary>這次轉換的 API 請求</summary><div class="api-b"><pre id="curl" tabindex="0"></pre><button class="btn sm" type="button" id="copy-curl">複製指令</button></div></details>
+    <section class="modes" id="modes" aria-labelledby="h-modes"></section>
+    <section class="board" aria-labelledby="h-board"><h2 id="h-board">留言板</h2><p>官網的留言板使用 Disqus，示範版沒有載入。要回報轉換錯誤或討論，請到以下社群。</p><div class="lks" id="board-links"></div></section>
+  </div>
+</div>
+
+<div id="page-set" hidden>
+  <div class="banner"><div class="in"><h1 id="set-h"></h1><p id="set-p"></p><div class="set-a"><button class="btn red" type="button" data-action="save-settings">儲存設定</button><button class="btn" type="button" data-action="clear-settings">清除設定</button><span id="set-s"></span></div></div></div>
+  <div class="in">
+    <div id="page-pref" class="pref" hidden></div>
+    <div id="page-replace" hidden></div>
+    <div id="page-module" hidden></div>
+  </div>
+</div>
+</main>
+
+<footer class="foot" id="foot"></footer>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<dialog class="ask" id="ask" aria-labelledby="ask-h"><div class="pl"><h2 id="ask-h">清除本機設定？</h2><p>偏好設定、自訂取代、詞語模組和字幕樣式都會回到預設值，無法復原。</p><div class="set-a"><button class="btn red" type="button" data-action="confirm-clear">清除設定</button><button class="btn" type="button" data-action="cancel-clear">取消</button></div></div></dialog>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/core.js"></script>
+<script src="./app.js"></script>
+<script src="../shared/switcher.js"></script>
+</body>
+</html>

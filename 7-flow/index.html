@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>轉換 | 繁化姬（第三方網頁版）</title>
+<meta name="description" content="使用繁化姬 API 的第三方網頁介面：繁簡轉換、用詞本地化與差異比較。">
+<link rel="icon" type="image/svg+xml" href="../shared/favicon.svg">
+<link rel="preload" href="fonts/ui.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem('fh-7-flow-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-file" viewBox="0 0 20 20"><path d="M4 3h7l5 5v9H4zM11 3v5h5"/></symbol>
+<symbol id="i-clear" viewBox="0 0 20 20"><path d="m8 16-4.5-4.5 8-8 5.5 5.5L9.5 16.5H17M7 8l5 5"/></symbol>
+<symbol id="i-full" viewBox="0 0 20 20"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></symbol>
+<symbol id="i-unfull" viewBox="0 0 20 20"><path d="M8 3v5H3M17 8h-5V3M12 17v-5h5M3 12h5v5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 20 20"><path d="M7 7h10v10H7zM13 7V3H3v10h4"/></symbol>
+<symbol id="i-down" viewBox="0 0 20 20"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M3 17h14"/></symbol>
+<symbol id="i-cam" viewBox="0 0 20 20"><path d="M2.5 6H6l1.5-2.5h5L14 6h3.5v10.5h-15z"/><circle cx="10" cy="11" r="3"/></symbol>
+<symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.5 12.5 5 5"/></symbol>
+<symbol id="i-x" viewBox="0 0 20 20"><path d="m4.5 4.5 11 11M15.5 4.5l-11 11"/></symbol>
+<symbol id="i-check" viewBox="0 0 20 20"><path d="m3.5 10.5 4.5 4.5 8.5-10"/></symbol>
+<symbol id="i-undo" viewBox="0 0 20 20"><path d="M7.5 4 3.5 8l4 4M4 8h8a4.5 4.5 0 0 1 0 9H8"/></symbol>
+<symbol id="i-menu" viewBox="0 0 20 20"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></symbol>
+<symbol id="i-up" viewBox="0 0 20 20"><path d="m4.5 12.5 5.5-6 5.5 6"/></symbol>
+<symbol id="i-dn" viewBox="0 0 20 20"><path d="m4.5 7.5 5.5 6 5.5-6"/></symbol>
+<symbol id="i-sync" viewBox="0 0 20 20"><path d="M6 3v14M6 3 3 6M6 3l3 3M14 17V3M14 17l3-3M14 17l-3-3"/></symbol>
+<symbol id="i-warn" viewBox="0 0 20 20"><path d="M10 3 18 17H2zM10 8v4.5M10 14.2v.6"/></symbol>
+<symbol id="i-theme" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<header class="hd" id="hd">
+  <a class="mark" href="#tab-convert-main" aria-label="繁化姬，第三方網頁版，回到轉換">
+    <svg viewBox="0 0 40 34" width="40" height="34" aria-hidden="true"><path class="mk-c" d="M7 34V17A10 10 0 0 1 17 7h6a10 10 0 0 1 10 10v17"/><path class="mk-a" d="M7 34V17A10 10 0 0 1 17 7h3"/><path class="mk-b" d="M20 7h3a10 10 0 0 1 10 10v17"/></svg>
+    <span class="mk-t">繁化姬</span><span class="mk-s">第三方網頁版</span>
+  </a>
+  <button class="find" id="open-palette" type="button" aria-label="搜尋模式、模組、設定" aria-haspopup="dialog"><svg class="ic"><use href="#i-search"/></svg><span class="find-t">搜尋模式、模組、設定</span><kbd id="kbd-k">Ctrl K</kbd></button>
+  <button class="btn ghost only-m sq" id="menu-btn" type="button" aria-expanded="false" aria-controls="hd-more" aria-label="選單"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <div class="hd-more" id="hd-more">
+    <a class="btn ghost" href="https://docs.zhconvert.org" target="_blank" rel="noopener">說明文件</a>
+    <a class="btn ghost" href="https://docs.zhconvert.org/license/" target="_blank" rel="noopener">服務條款</a>
+    <button class="btn ghost" type="button" id="to-links">社群與字典</button>
+    <span class="hd-gap"></span>
+    <a class="btn ghost" id="pref-link" href="#tab-convert-preference">偏好設定</a>
+    <button class="btn ghost" type="button" data-action="clear-settings">清除設定</button>
+    <button class="btn line" type="button" data-action="save-settings" id="save-btn"><i class="unsaved" aria-hidden="true"></i><span>儲存設定</span></button>
+    <button class="btn ghost" type="button" id="theme"><svg class="ic"><use href="#i-theme"/></svg><span id="theme-t">深色</span></button>
+  </div>
+</header>
+
+<main id="main">
+<h1 class="sr">繁化姬第三方網頁版：繁簡轉換流程</h1>
+<div class="plant" id="plant">
+  <svg class="pipe" id="pipe" aria-hidden="true"></svg>
+  <div class="rail" id="rail-in" aria-hidden="true"></div>
+  <div class="rail" id="rail-out" aria-hidden="true"></div>
+
+  <section class="pane" id="pane-in" aria-labelledby="h-in">
+    <div class="pane-h"><h2 id="h-in">轉換前文字</h2><span class="pane-n" id="n-in"></span><span class="sp"></span>
+      <button class="btn ghost" type="button" id="open-file"><svg class="ic"><use href="#i-file"/></svg><span>開啟檔案</span></button>
+      <button class="btn ghost" type="button" data-action="clear"><svg class="ic"><use href="#i-clear"/></svg><span>清空</span></button>
+      <button class="btn ghost sq" type="button" data-action="fullscreen-input" aria-label="輸入框全螢幕" data-tip="全螢幕"><svg class="ic"><use href="#i-full"/></svg></button>
+      <input type="file" id="file" hidden>
+    </div>
+    <div class="strip" id="strip-in" hidden></div>
+    <div class="scr" id="scr-in"><div class="stack">
+      <div class="mir" id="mir-in" aria-hidden="true"></div>
+      <textarea id="text-input" aria-labelledby="h-in" placeholder="貼上文字，或把檔案拖進來" spellcheck="false" autocomplete="off"></textarea>
+    </div></div>
+    <div class="starter" id="starter"><h3>或用範例試試</h3><div class="samples" id="samples"></div></div>
+    <div class="dropmsg" aria-hidden="true">放開就會載入</div>
+  </section>
+
+  <section class="track" id="line" aria-label="處理流程">
+    <span class="bypass-t" id="bypass-t"></span>
+    <div class="st st-in" id="st-in"></div>
+    <div class="st" id="st-protect"></div>
+    <div class="st" id="st-pre"></div>
+    <div class="mach" id="mach"></div>
+    <div class="st" id="st-post"></div>
+    <div class="st" id="st-restore"></div>
+    <div class="st st-out" id="st-out"></div>
+    <div class="drawer" id="drawer" hidden></div>
+  </section>
+
+  <svg class="link" id="link" aria-hidden="true"></svg>
+
+  <section class="pane" id="pane-out" aria-labelledby="h-out">
+    <div class="pane-h"><h2 id="h-out">轉換後結果</h2><span class="pane-n" id="n-out"></span><span class="sp"></span>
+      <button class="btn ghost sq" type="button" id="sync" aria-pressed="true" aria-label="同步捲動" data-tip="同步捲動"><svg class="ic"><use href="#i-sync"/></svg></button>
+      <button class="btn ghost" type="button" data-action="download"><svg class="ic"><use href="#i-down"/></svg><span>下載</span></button>
+      <button class="btn solid" type="button" data-action="copy"><svg class="ic"><use href="#i-copy"/></svg><span>複製結果</span></button>
+      <button class="btn ghost sq" type="button" data-action="fullscreen-output" aria-label="結果全螢幕" data-tip="全螢幕"><svg class="ic"><use href="#i-full"/></svg></button>
+    </div>
+    <div class="strip" id="strip-out" hidden></div>
+    <div class="scr" id="scr-out"><div class="stack">
+      <div class="mir" id="mir-out" aria-hidden="true"></div>
+      <textarea id="text-output" aria-labelledby="h-out" spellcheck="false" autocomplete="off"></textarea>
+      <div class="pop" id="pop" role="group" aria-label="這處改動" hidden></div>
+    </div></div>
+    <div class="void" id="void"></div>
+    <div class="pane-f" id="foot-out" hidden></div>
+  </section>
+</div>
+
+<div class="report" id="report">
+  <section class="rp-main" id="rp-main" aria-label="轉換細節">
+    <div class="tabs" role="tablist" aria-label="轉換細節" id="tabs"></div>
+    <div id="tp-diff" role="tabpanel" aria-labelledby="tb-diff" class="tp"></div>
+    <div id="tp-words" role="tabpanel" aria-labelledby="tb-words" class="tp" hidden></div>
+    <div id="tp-forms" role="tabpanel" aria-labelledby="tb-forms" class="tp" hidden></div>
+    <div id="tp-api" role="tabpanel" aria-labelledby="tb-api" class="tp" hidden></div>
+  </section>
+  <aside id="convert-summary" aria-labelledby="h-sum" hidden></aside>
+</div>
+</main>
+
+<footer class="ft" id="ft"></footer>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<dialog class="pal" id="palette" aria-label="指令面板"></dialog>
+<dialog class="ask" id="ask" aria-labelledby="ask-h">
+  <h2 id="ask-h">清除本機設定？</h2>
+  <p>偏好設定、自訂取代、詞語模組和字幕樣式都會回到預設值，無法復原。</p>
+  <div class="ask-b"><button class="btn line" type="button" data-action="cancel-clear">取消</button><button class="btn danger" type="button" data-action="confirm-clear">清除設定</button></div>
+</dialog>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/core.js"></script>
+<script src="app.js"></script>
+<script src="../shared/switcher.js"></script>
+</body>
+</html>

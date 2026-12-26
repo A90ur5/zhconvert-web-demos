@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>轉換｜繁化姬（第三方）</title>
+<meta name="description" content="第三方繁化姬網頁：把文字轉成繁體、簡體或各地用語，在稿紙上逐處校對。">
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/kai.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ui.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{const t=localStorage.getItem('fh-4-manuscript-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#text-input" id="skip">跳到原稿輸入</a>
+
+<header id="top">
+  <div class="bar">
+    <a class="mark-logo" href="#tab-convert-main" aria-label="繁化姬，第三方網頁版，回到轉換">
+      <span class="logo-cells" aria-hidden="true"><b>繁</b><b>化</b><b>姬</b></span>
+      <span class="logo-sub">第三方網頁版</span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="主要分頁"></nav>
+    <nav class="ext" id="ext" aria-label="相關連結"></nav>
+    <button type="button" class="ghost" id="theme"></button>
+  </div>
+  <div class="setbar" id="setbar" hidden>
+    <p id="dirty-note"></p>
+    <button type="button" class="btn" data-action="clear-settings">清除設定</button>
+    <button type="button" class="btn solid" data-action="save-settings">儲存設定</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 轉換 -->
+  <section class="route" id="page-main" aria-label="轉換">
+    <h1 class="sr">轉換文字</h1>
+    <div class="bench" id="bench">
+
+      <section class="src" id="src" aria-labelledby="src-h">
+        <div class="head">
+          <h2 id="src-h">原稿</h2>
+          <p class="count" id="src-count"></p>
+          <div class="tools">
+            <button type="button" class="ghost" id="pick">開啟檔案</button>
+            <input type="file" id="file" hidden>
+            <button type="button" class="ghost" data-action="clear">清空</button>
+            <button type="button" class="ghost icon" data-action="fullscreen-input" data-full="src" aria-label="原稿全螢幕" title="原稿全螢幕"></button>
+          </div>
+        </div>
+        <div class="ruled" id="drop">
+          <textarea id="text-input" aria-label="要轉換的文字" placeholder="把文字貼在這裡，或把檔案拖進來" spellcheck="false"></textarea>
+          <p class="dropmsg" aria-hidden="true">放開就會載入</p>
+        </div>
+        <div class="samples" id="samples" role="group" aria-label="範例文字"></div>
+        <details class="styles" id="styles">
+          <summary>字幕樣式設定</summary>
+          <div class="styles-in">
+            <div class="styles-top"><p id="styles-msg">ASS 字幕可以指定哪些樣式是日文、哪些不要動。</p><button type="button" class="btn" data-action="load-styles">載入樣式表</button></div>
+            <div id="style-fields"></div>
+          </div>
+        </details>
+      </section>
+
+      <section class="paper" id="paper" aria-labelledby="paper-h">
+        <h2 class="sr" id="paper-h">轉換結果</h2>
+        <div class="modes" id="modes" role="group" aria-label="轉換模式"></div>
+        <div class="mode-desc"><p id="mode-desc"></p><button type="button" class="link" id="mode-help">全部模式的說明</button></div>
+        <div class="desk" id="desk">
+          <div class="tray" id="tray"></div>
+          <div class="stage" id="stage">
+            <div class="pane" id="pane" tabindex="0" role="region" aria-label="稿紙"></div>
+            <div class="mini" id="mini" role="slider" tabindex="0" aria-label="改動分布，選一行跳過去" hidden><canvas id="mini-c" aria-hidden="true"></canvas><i id="mini-v" aria-hidden="true"></i></div>
+            <p class="mini-tip" id="mini-tip" aria-hidden="true" hidden></p>
+          </div>
+          <div class="pop" id="pop" role="dialog" aria-label="這一處改動" hidden></div>
+        </div>
+      </section>
+
+      <section class="meta" id="meta" aria-label="轉換紀錄"></section>
+      <aside class="side" id="side" aria-labelledby="side-h"></aside>
+    </div>
+
+    <div class="below" id="below"></div>
+  </section>
+
+  <!-- 偏好設定 -->
+  <section class="route form" id="page-preference" aria-labelledby="pref-h" hidden>
+    <h1 id="pref-h">偏好設定</h1>
+    <div id="pref"></div>
+  </section>
+
+  <!-- 自訂取代 -->
+  <section class="route form" id="page-user-replace" aria-labelledby="rep-h" hidden>
+    <h1 id="rep-h">自訂取代</h1>
+    <p class="lead">文字會依下面的順序處理。前後兩個標記是差異比較拿來對照的位置。</p>
+    <ol class="flow" id="flow"></ol>
+    <div class="rules" id="rules"></div>
+  </section>
+
+  <!-- 詞語模組 -->
+  <section class="route form" id="page-module" aria-labelledby="mod-h" hidden>
+    <h1 id="mod-h">詞語模組</h1>
+    <p class="lead">「自動」由繁化姬依內容決定要不要用。標著「必須手動啟用」的模組不會自動開啟。</p>
+    <div class="mod-tools">
+      <label class="search"><span>搜尋模組</span><input type="search" id="mod-q" placeholder="名稱、描述或 API 名稱"></label>
+      <div class="seg" id="mod-cat" role="group" aria-label="依分類篩選"></div>
+      <label class="sort"><span>排序</span><select id="mod-sort"><option value="cat">分類</option><option value="name">名稱</option><option value="api">API 名稱</option><option value="state">狀態</option></select></label>
+      <button type="button" class="btn" id="mod-reset">全部恢復預設</button>
+    </div>
+    <p class="count" id="mod-count" role="status"></p>
+    <div class="mods" id="mods"></div>
+  </section>
+
+  <section class="board" id="board" aria-labelledby="board-h">
+    <h2 id="board-h">留言板</h2>
+    <p>官網的留言板使用 Disqus，示範版不載入。想回報轉換問題或聊聊，可以到這些地方：</p>
+    <p class="linkrow" id="board-links"></p>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+
+<dialog id="dlg-clear" aria-labelledby="dc-h">
+  <h2 id="dc-h">清除本機設定？</h2>
+  <p>偏好設定、自訂取代、字幕樣式和詞語模組都會回到預設值，自動保存的結果也會刪除。</p>
+  <div class="dlg-act"><button type="button" class="btn" data-close autofocus>先不要</button><button type="button" class="btn solid" data-action="confirm-clear">清除設定</button></div>
+</dialog>
+<dialog id="dlg-modes" aria-labelledby="dm-h">
+  <div class="dlg-head"><h2 id="dm-h">十種轉換模式</h2><button type="button" class="btn" data-close>關閉</button></div>
+  <div id="modes-list"></div>
+</dialog>
+<p class="sr" id="live" role="status"></p>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/core.js"></script>
+<script src="./app.js"></script>
+<script src="../shared/switcher.js"></script>
+</body>
+</html>

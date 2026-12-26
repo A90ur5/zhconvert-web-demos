@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>轉換｜繁化姬 第三方網頁版</title>
+<meta name="description" content="第三方繁化姬網頁：貼上文字或字幕，轉換繁簡與地區用詞，沿著時間軸逐句對照。">
+<link rel="icon" type="image/svg+xml" href="../shared/favicon.svg">
+<link rel="preload" href="fonts/ui.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('fh-5-studio-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body data-state="empty" data-axis="none" data-route="tab-convert-main">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" fill="currentColor"/></symbol>
+<symbol id="i-prev" viewBox="0 0 16 16"><path d="M13 3v10L6 8zM3 3h1.8v10H3z" fill="currentColor"/></symbol>
+<symbol id="i-next" viewBox="0 0 16 16"><path d="M3 3v10l7-5zM11.2 3H13v10h-1.8z" fill="currentColor"/></symbol>
+<symbol id="i-in" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+<symbol id="i-out" viewBox="0 0 16 16"><path d="M3 8h10"/></symbol>
+<symbol id="i-fit" viewBox="0 0 16 16"><path d="M1.8 3v10M14.2 3v10M4 8h8M6.3 5.7 4 8l2.3 2.300M9.7 5.7 12 8l-2.3 2.3"/></symbol>
+<symbol id="i-copy" viewBox="0 0 16 16"><path d="M5.5 5.500h8v8h-8zM10.5 5.500v-3h-8v8h3"/></symbol>
+<symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2v8M4.7 7 8 10.3 11.3 7M2.5 13.500h11"/></symbol>
+<symbol id="i-cam" viewBox="0 0 16 16"><path d="M1.8 4.500h3l1.2-2h4l1.2 2h3v9H1.800z"/><circle cx="8" cy="8.7" r="2.5"/></symbol>
+<symbol id="i-full" viewBox="0 0 16 16"><path d="M2.5 6V2.500H6M10 2.500h3.500V6M13.5 10v3.500H10M6 13.500H2.500V10"/></symbol>
+<symbol id="i-file" viewBox="0 0 16 16"><path d="M1.8 13V3h4.400l1.5 2h6.500v8z"/></symbol>
+<symbol id="i-clear" viewBox="0 0 16 16"><path d="M2.5 4.500h11M6 4.500v-2h4v2M4 4.500l.7 9h6.600l.7-9"/></symbol>
+<symbol id="i-save" viewBox="0 0 16 16"><path d="M2.5 2.500h8.800l2.2 2.200v8.800h-11zM5 2.500v3.700h5V2.500M4.8 13.500V9.300h6.400v4.2"/></symbol>
+<symbol id="i-dark" viewBox="0 0 16 16"><path d="M13.5 9.700A6 6 0 0 1 6.3 2.500a6 6 0 1 0 7.2 7.200z"/></symbol>
+<symbol id="i-light" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.8"/><path d="M8 1v1.800M8 13.200V15M1 8h1.800M13.2 8H15M3 3l1.3 1.300M11.7 11.7 13 13M13 3l-1.3 1.300M4.3 11.7 3 13"/></symbol>
+<symbol id="i-x" viewBox="0 0 16 16"><path d="m3.5 3.5 9 9M12.5 3.500l-9 9"/></symbol>
+<symbol id="i-lock" viewBox="0 0 16 16"><path d="M3 7h10v6.500H3zM5.2 7V5a2.8 2.8 0 0 1 5.6 0v2"/></symbol>
+<symbol id="i-undo" viewBox="0 0 16 16"><path d="M5.5 2.5 2.5 5.500l3 3M2.5 5.500h7a3.8 3.8 0 0 1 0 7.700H5"/></symbol>
+<symbol id="i-left" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></symbol>
+<symbol id="i-right" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></symbol>
+<symbol id="i-dn" viewBox="0 0 16 16"><path d="M3.5 6 8 10.5 12.5 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 16 16"><path d="M3.5 10 8 5.500l4.5 4.5"/></symbol>
+<symbol id="i-warn" viewBox="0 0 16 16"><path d="M8 2 1.5 13.500h13zM8 6.500v3.300M8 11.300v.9"/></symbol>
+</svg>
+<a class="skip" href="#text-input" id="skip">跳到輸入框</a>
+<header class="top" id="top">
+  <a class="brand" href="#tab-convert-main" aria-label="繁化姬 第三方網頁版，回到轉換">
+    <svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><rect x="0" y="5" width="16" height="14" rx="2" class="bk1"/><rect x="18" y="5" width="16" height="14" rx="2" class="bk2"/><path d="M4 15.500v-4M7 15.500v-2M10 15.500v-6M13 15.500v-2M22 15.500v-6M25 15.500v-3M28 15.500v-7M31 15.500v-4" class="bk3"/><path d="M13.5 0h7v3.500L17.9 6v18h-1.800V6l-2.6-2.500z" class="bk4"/></svg>
+    <b>繁化姬</b><span>第三方<em>網頁版</em></span></a>
+  <nav class="tabs" id="tabs" aria-label="主要分頁"></nav>
+  <button type="button" class="btn linksbtn" id="linksbtn" aria-expanded="false" aria-controls="links">連結</button>
+  <nav class="links" id="links" aria-label="說明與相關連結"></nav>
+  <div class="setbtns">
+    <button type="button" class="btn" data-action="save-settings"><svg class="i"><use href="#i-save"/></svg><span id="savelabel">儲存設定</span></button>
+    <button type="button" class="btn" data-action="clear-settings">清除設定</button>
+  </div>
+  <button type="button" class="btn" id="theme"></button>
+</header>
+<div id="notice" class="notice" hidden></div>
+<main id="main">
+<div class="work" data-view="tab-convert-main">
+  <h1 class="sr">轉換</h1>
+  <div class="bench" id="bench">
+    <section class="pane left" id="left" aria-label="文字與字幕清單">
+      <header class="ph">
+        <div class="tl-tabs" role="tablist" aria-label="左側面板">
+          <button type="button" role="tab" id="lt-text" aria-controls="lp-text" data-ltab="text">文字</button>
+          <button type="button" role="tab" id="lt-list" aria-controls="lp-list" data-ltab="list">字幕清單</button>
+        </div>
+        <button type="button" class="ib" data-collapse="left" aria-label="收合左側面板" title="收合左側面板"><svg class="i"><use href="#i-left"/></svg></button>
+      </header>
+      <div class="pb" id="lp-text" role="tabpanel" aria-labelledby="lt-text">
+        <div class="tools">
+          <button type="button" class="btn" id="openfile"><svg class="i"><use href="#i-file"/></svg>開啟檔案</button>
+          <details class="menu" id="samplemenu"><summary class="btn">範例</summary><div class="drop" id="sampledrop"></div></details>
+          <button type="button" class="btn" data-action="clear"><svg class="i"><use href="#i-clear"/></svg>清空</button>
+          <button type="button" class="btn" data-action="fullscreen-input"><svg class="i"><use href="#i-full"/></svg>全螢幕</button>
+          <input type="file" id="file" hidden accept=".txt,.srt,.ass,.ssa,.vtt,.lrc,.po,.json,.xml,.html,.md,text/*">
+        </div>
+        <div class="inwrap" id="inwrap"><textarea id="text-input" spellcheck="false" autocomplete="off" aria-label="轉換前文字" placeholder="貼上文字或字幕，也可以把檔案拖進來。&#10;選一個模式就會開始轉換。"></textarea></div>
+        <p class="infoline" id="ininfo"></p>
+      </div>
+      <div class="pb" id="lp-list" role="tabpanel" aria-labelledby="lt-list" hidden><div class="list" id="list" tabindex="0" role="region" aria-label="字幕清單"></div></div>
+    </section>
+    <button type="button" class="rail" data-expand="left" hidden><svg class="i"><use href="#i-right"/></svg><span>文字與清單</span></button>
+    <div class="sp v" data-split="left" role="separator" aria-orientation="vertical" tabindex="0" aria-label="調整左側面板寬度"></div>
+    <div class="center" id="center">
+      <section class="pane bin" id="bin" aria-label="範例"></section>
+      <section class="pane stagepane" id="stagepane" aria-label="預覽">
+        <header class="ph"><h2 id="stagetitle">預覽</h2><span class="phnote" id="stagenote"></span>
+          <div class="phtools"><button type="button" class="btn go" data-action="copy"><svg class="i"><use href="#i-copy"/></svg>複製結果</button><button type="button" class="btn" data-action="download"><svg class="i"><use href="#i-down"/></svg>下載</button></div></header>
+        <div class="stage" id="stage">
+          <div class="film" id="film"><div class="layer before" id="lb" aria-hidden="true"></div><div class="layer after" id="la" aria-hidden="true"></div></div>
+          <p class="sr" id="stagetext"></p>
+          <div class="wipe" id="wipe" role="slider" tabindex="0" aria-label="轉換前後的分割線" aria-valuemin="0" aria-valuemax="100"><span class="wl" aria-hidden="true">轉換前</span><span class="wr" aria-hidden="true">轉換後</span><i aria-hidden="true"></i></div>
+        </div>
+        <div class="strip" id="strip"></div>
+      </section>
+      <div class="sp h" data-split="stage" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="調整預覽高度"></div>
+      <section class="pane lower" id="lower" aria-label="轉換結果">
+        <header class="ph">
+          <div class="tl-tabs" role="tablist" aria-label="轉換結果">
+            <button type="button" role="tab" id="wt-diff" aria-controls="wp-diff" data-wtab="diff">差異比較</button>
+            <button type="button" role="tab" id="wt-text" aria-controls="wp-text" data-wtab="text">轉換後文字</button>
+            <button type="button" role="tab" id="wt-word" aria-controls="wp-word" data-wtab="word">用詞對照</button>
+          </div>
+          <div class="phtools" data-for="diff"><label class="tplsel"><span>樣板</span><select id="tplquick" aria-label="差異比較樣板"></select></label><button type="button" class="btn" data-action="screenshot" aria-label="差異比較截圖"><svg class="i"><use href="#i-cam"/></svg><span>截圖</span></button><button type="button" class="ib" data-action="fullscreen-diff" aria-label="差異比較全螢幕" title="差異比較全螢幕"><svg class="i"><use href="#i-full"/></svg></button></div>
+          <div class="phtools" data-for="text" hidden><button type="button" class="btn" data-action="fullscreen-output"><svg class="i"><use href="#i-full"/></svg>全螢幕</button></div>
+          <button type="button" class="ib" data-collapse="lower" aria-label="收合轉換結果" title="收合轉換結果"><svg class="i"><use href="#i-dn"/></svg></button>
+        </header>
+        <div class="pb" id="wp-diff" role="tabpanel" aria-labelledby="wt-diff"><div id="diff-container" tabindex="0" role="region" aria-label="差異比較"></div></div>
+        <div class="pb" id="wp-text" role="tabpanel" aria-labelledby="wt-text" hidden><div class="inwrap" id="outwrap"><textarea id="text-output" spellcheck="false" aria-label="轉換後文字，可直接修改" placeholder="轉換後的文字會放在這裡，可以直接修改。"></textarea></div></div>
+        <div class="pb" id="wp-word" role="tabpanel" aria-labelledby="wt-word" hidden><div class="words" id="words" tabindex="0" role="region" aria-label="用詞對照"></div></div>
+      </section>
+      <button type="button" class="rail flat" data-expand="lower" hidden><svg class="i"><use href="#i-up"/></svg><span>轉換結果</span></button>
+    </div>
+    <div class="sp v" data-split="right" role="separator" aria-orientation="vertical" tabindex="0" aria-label="調整右側面板寬度"></div>
+    <aside class="pane insp" id="insp" aria-label="檢視器">
+      <section class="modes" id="modes" aria-labelledby="modes-h"><h2 id="modes-h">轉換模式</h2><div id="modebox"></div><p id="modedesc"></p><details class="all"><summary>十種模式的說明</summary><dl id="modeall"></dl></details></section>
+      <section id="convert-summary" aria-labelledby="sum-h" hidden></section>
+      <details class="styles" id="styles"><summary><h2>字幕樣式</h2><span id="stylenote"></span></summary><div class="stylebody" id="stylebody"></div></details>
+    </aside>
+  </div>
+  <div class="sp h" data-split="time" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="調整時間軸高度"></div>
+  <section class="pane time" id="time" aria-label="時間軸">
+    <header class="tbar" id="tbar">
+      <div class="transport">
+        <button type="button" class="btn" id="prev"><svg class="i"><use href="#i-prev"/></svg>上一句</button>
+        <button type="button" class="btn" id="play"></button>
+        <button type="button" class="btn" id="next"><svg class="i"><use href="#i-next"/></svg>下一句</button>
+      </div>
+      <output class="tc" id="tc"></output>
+      <label class="ck" id="skipwrap"><input type="checkbox" id="skipgap" checked>播放時跳過空白</label>
+      <label class="ck" id="packwrap" title="超過 10 秒沒有字幕的地方畫成窄的斷點" hidden><input type="checkbox" id="pack" checked>壓縮空白</label>
+      <p class="tnote" id="tnote"></p>
+      <ul class="legend" id="legend"><li><i class="lw"></i>改用詞</li><li><i class="lc"></i>改字形</li><li><i class="lz"></i>沒改</li></ul>
+      <div class="zoom" id="zoom"><button type="button" class="ib" id="zout" aria-label="縮小時間軸" title="縮小"><svg class="i"><use href="#i-out"/></svg></button><input type="range" id="zr" min="0" max="100" value="0" aria-label="時間軸縮放"><button type="button" class="ib" id="zin" aria-label="放大時間軸" title="放大"><svg class="i"><use href="#i-in"/></svg></button><button type="button" class="btn" id="zfit"><svg class="i"><use href="#i-fit"/></svg>全部顯示</button></div>
+      <button type="button" class="ib" id="tcol" data-collapse="time" aria-label="收合時間軸" title="收合時間軸" aria-expanded="true"><svg class="i"><use href="#i-dn"/></svg></button>
+    </header>
+    <div class="tl" id="tl"><div class="render" id="render" aria-hidden="true"></div></div>
+  </section>
+</div>
+<div class="page" data-view="tab-convert-preference" hidden id="pg-pref"></div>
+<div class="page" data-view="tab-convert-user-replace" hidden id="pg-rep"></div>
+<div class="page" data-view="tab-convert-module" hidden id="pg-mod"></div>
+</main>
+<footer class="foot" id="foot"></footer>
+<div class="veil" id="veil" hidden><p><b>放開就載入這個檔案</b><small></small></p></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="full" aria-labelledby="full-h"><header class="ph"><h2 id="full-h"></h2><button type="button" class="btn" id="fullclose"><svg class="i"><use href="#i-x"/></svg>關閉</button></header><div id="fullbody"></div></dialog>
+<dialog id="confirm" aria-labelledby="cf-h"><h2 id="cf-h">清除這台電腦上的設定？</h2><p>偏好設定、自訂取代、詞語模組、字幕樣式都會回到預設值，保存的轉換結果也會刪掉。</p><div class="row"><button type="button" class="btn" id="cfno">先不要</button><button type="button" class="btn go" data-action="confirm-clear">清除設定</button></div></dialog>
+<script src="../shared/data.js"></script>
+<script src="../shared/core.js"></script>
+<script src="./app.js"></script>
+<script src="../shared/switcher.js"></script>
+</body>
+</html>

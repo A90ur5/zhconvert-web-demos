@@ -1,0 +1,5 @@
+{
+  "ui.woff2": {"src": "ChironHei.ttf", "axes": {"wght": [400, 700]}},
+  "num.woff2": {"src": "Archivo.ttf", "text": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~–×−", "axes": {"wght": [400, 700], "wdth": [88, 88]}},
+  "fill.woff2": {"src": "NotoSansSC.ttf", "fill": "ChironHei.ttf", "axes": {"wght": [400, 700]}}
+}

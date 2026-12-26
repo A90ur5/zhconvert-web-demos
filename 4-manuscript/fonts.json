@@ -1,0 +1,6 @@
+{
+  "kai.woff2": "Iansui.ttf",
+  "kai-fill.woff2": { "src": "LXGWWenKai-Regular.ttf", "fill": "Iansui.ttf" },
+  "ui.woff2": { "src": "NotoSansTC.ttf", "axes": { "wght": [400, 500] } },
+  "ui-fill.woff2": { "src": "NotoSansSC.ttf", "fill": "NotoSansTC.ttf", "axes": { "wght": 400 } }
+}

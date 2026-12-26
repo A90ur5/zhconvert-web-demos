@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="light" data-field="sctc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>轉換｜繁化姬（第三方）</title>
+<meta name="description" content="第三方繁化姬網頁：貼上文字，看同一句話的十種寫法，並轉成繁體、簡體或各地用語。">
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/zh.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{const t=localStorage.getItem('fh-6-specimen-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#text-input" id="skip">跳到輸入框</a>
+
+<header id="top">
+  <a class="brand" href="#tab-convert-main" aria-label="繁化姬，第三方網頁版，回到轉換"><span class="mark" aria-hidden="true"><b>繁</b>化姬</span><span class="third" aria-hidden="true">第三方<br>網頁版</span></a>
+  <nav class="tabs" id="tabs" aria-label="主要分頁"></nav>
+  <nav class="ext" id="ext" aria-label="說明"></nav>
+  <button type="button" id="theme"></button>
+</header>
+
+<main id="main">
+  <div class="route" id="page-main">
+    <h1 class="sr">轉換文字</h1>
+
+    <section class="hero" id="hero" aria-label="轉換">
+      <div class="modes" id="modes" role="toolbar" aria-label="轉換模式，方向鍵逐一預覽，Enter 轉換"></div>
+
+      <div class="stage" id="stage">
+        <div class="lead" id="lead" aria-hidden="true"></div>
+        <p class="sr" id="lead-sr"></p>
+        <div class="caption" id="caption">
+          <div class="cap-text" id="cap-text"></div>
+          <div class="lines" id="lines" hidden><span>第 <span class="num" id="line-no"></span> 行</span><button type="button" class="t" data-step="-1">上一行</button><button type="button" class="t" data-step="1">下一行</button></div>
+          <div class="go" id="go" hidden><button type="button" class="big" data-action="copy">複製結果</button><button type="button" class="t" id="jump">看全文結果</button></div>
+          <p class="sr" id="live" role="status"></p>
+        </div>
+      </div>
+
+      <div class="panes" id="panes">
+        <section class="pane" id="pane-in" aria-labelledby="in-h">
+          <div class="pane-head">
+            <h2 id="in-h">原文</h2>
+            <button type="button" class="t" id="pick">開啟檔案</button>
+            <button type="button" class="t" data-action="clear">清空</button>
+            <button type="button" class="t" data-action="fullscreen-input" data-full="pane-in">全螢幕</button>
+            <input type="file" id="file" hidden>
+          </div>
+          <div class="edit-box"><div class="mirror" aria-hidden="true"></div><textarea id="text-input" aria-label="要轉換的文字" placeholder="貼上文字" spellcheck="false"></textarea></div>
+          <button type="button" class="ass-jump" id="ass-jump" hidden>這是 ASS 字幕，設定日文與特效樣式</button>
+        </section>
+        <section class="pane" id="pane-out" aria-labelledby="out-h">
+          <div class="pane-head">
+            <h2 id="out-h" tabindex="-1">結果</h2>
+            <button type="button" class="t" data-action="download">下載</button>
+            <button type="button" class="t" data-action="fullscreen-output" data-full="pane-out">全螢幕</button>
+          </div>
+          <button type="button" class="big" data-action="copy">複製結果</button>
+          <div class="out-msg" id="out-msg"></div>
+          <div class="edit-box"><div class="mirror" aria-hidden="true"></div><textarea id="text-output" aria-label="轉換結果，可直接修改" spellcheck="false"></textarea></div>
+        </section>
+      </div>
+
+      <div class="start" id="start"></div>
+      <p class="drop" aria-hidden="true">放開就會載入</p>
+    </section>
+
+    <div id="styles-top"></div>
+    <section class="band slab" id="matrix" aria-labelledby="mx-h" hidden></section>
+    <section class="band" id="pairs" aria-labelledby="pr-h" hidden></section>
+    <section class="band paper" id="diff" aria-labelledby="df-h" hidden>
+      <div class="band-head">
+        <h2 id="df-h">差異比較</h2>
+        <div class="seg" id="diff-tpl" role="group" aria-label="差異比較的輸出樣板"></div>
+        <div class="acts"><button type="button" class="t" data-action="screenshot">存成圖片</button><button type="button" class="t" data-action="fullscreen-diff" data-full="diff">全螢幕</button></div>
+      </div>
+      <div class="notes" id="diff-notes"></div>
+      <div id="diff-container" tabindex="0" role="region" aria-label="差異表"></div>
+    </section>
+    <section class="band slab" id="convert-summary" aria-labelledby="sm-h" hidden></section>
+    <div id="styles-bottom">
+      <details class="styles paper" id="styles">
+        <summary><span>字幕樣式設定</span><small>ASS 字幕專用</small></summary>
+        <div class="styles-in">
+          <div class="styles-act"><button type="button" class="big" data-action="load-styles">載入樣式表</button><p id="styles-msg" role="status">從原文讀出字幕樣式，並挑出看起來是日文的。</p></div>
+          <div id="style-fields"></div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="route set" id="page-preference" hidden></div>
+  <div class="route set" id="page-user-replace" hidden></div>
+  <div class="route set" id="page-module" hidden></div>
+</main>
+
+<section class="band board" id="board" aria-labelledby="bd-h">
+  <h2 id="bd-h">留言板</h2>
+  <p>官網的留言板使用 Disqus，示範版不載入。想回報轉換問題，可以到：</p>
+  <p class="big-links" id="board-links"></p>
+</section>
+<footer class="band slab" id="foot"></footer>
+
+<div class="savebar" id="savebar" hidden><p>設定還沒儲存</p><button type="button" class="big" data-action="save-settings">儲存設定</button></div>
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <h2 id="dlg-h">清除本機設定？</h2>
+  <p>偏好設定、自訂取代、字幕樣式和詞語模組都會回到預設值，自動保存的結果也會刪除。</p>
+  <div><button type="button" class="big" data-action="confirm-clear">清除設定</button><button type="button" class="t" id="dlg-no" autofocus>先不要</button></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/core.js"></script>
+<script src="./app.js"></script>
+<script src="../shared/switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "text.woff2": {"src": "NotoSansTC.ttf", "axes": {"wght": [400, 900]}},
+  "fill.woff2": {"src": "NotoSansSC.ttf", "fill": "NotoSansTC.ttf", "axes": {"wght": [400, 700]}},
+  "dela.woff2": {"src": "Dela.ttf", "text": "偏好設定自訂取代詞語模組"},
+  "saira.woff2": {"src": "Saira-Italic.ttf", "text": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~–×−", "axes": {"wght": [500, 800], "wdth": 112}},
+  "mono.woff2": {"src": "JetBrainsMono.ttf", "text": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~", "axes": {"wght": 400}}
+}

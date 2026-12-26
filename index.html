@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>第三方繁化姬網頁：樣式預覽</title>
+<link rel="icon" type="image/svg+xml" href="shared/favicon.svg">
+<style>
+:root{--bg:#fff;--ink:#17181c;--mut:#565962;--line:#d9dbe1;--frame:#eceef2}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1e23;--ink:#eceef2;--mut:#a9adb8;--line:#3a3d46;--frame:#2a2d34}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,'Segoe UI','PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif}
+.wrap{max-width:1360px;margin:auto;padding:48px clamp(16px,4vw,48px) 72px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.3;margin:0 0 12px;text-wrap:balance}
+h2{font-size:26px;line-height:1.35;margin:0 0 10px}
+p{margin:0;max-width:44em}
+.intro p+p{margin-top:6px;color:var(--mut)}
+.jump{display:flex;flex-wrap:wrap;gap:6px 20px;margin:20px 0 0;padding:0;list-style:none}
+a{color:inherit;text-underline-offset:4px}
+.demo{display:grid;grid-template-columns:minmax(0,310px) minmax(0,1fr);gap:20px 48px;padding:44px 0;border-top:1px solid var(--line);margin-top:44px;scroll-margin-top:0}
+.demo+.demo{margin-top:0}
+dl{margin:16px 0 0;font-size:15px}dt{font-weight:600}dd{margin:0 0 10px;color:var(--mut)}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:6px;text-decoration:none;font-weight:500}
+.go a:first-child{background:var(--ink);color:var(--bg)}
+.go a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid #2f6fed;outline-offset:3px}
+.shots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-content:start}
+.shots a{display:block;background:var(--frame);border:1px solid var(--line);grid-column:span 2;color:var(--mut);text-decoration:none;font-size:14px}
+.shots a:first-child{grid-column:1/-1}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:1360/850}
+.shots span{display:block;padding:5px 10px}
+footer{border-top:1px solid var(--line);padding-top:24px;color:var(--mut);font-size:15px}
+footer p+p{margin-top:8px}
+@media(max-width:860px){.demo{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="intro">
+<h1>第三方繁化姬網頁：樣式預覽</h1>
+<p>七種樣式，功能相同：十種轉換模式、差異比較、字幕樣式、偏好設定、自訂取代和詞語模組。</p>
+<p>打開後可用右下角的切換條換樣式，分頁、輸入的文字和轉換結果都會保留。每種都有淺色和深色主題。</p>
+<ul class="jump" id="jump"></ul>
+</header>
+<main id="list"></main>
+<footer>
+<p>這是設計示範，只有內建的五份範例有轉換結果；結果是從繁化姬 API 擷取的真實回應，你輸入的文字不會送出。</p>
+<p>本程式使用了<a href="https://zhconvert.org">繁化姬</a>的 API 服務，繁化姬商用必須付費。這是第三方介面，與繁化姬官方無關。</p>
+</footer>
+</div>
+<script>
+const demos = [
+ ['1-cyberpunk','賽博朋克','夜城裡的十座門就是十種模式。按下一座，光會沿地面流到中央光幕，顯示改了哪個詞；門牌同時列出這個詞在各模式的寫法。','想要強烈的第一印象，也常比較各地用詞的人。','場景占去首屏，原文和結果各約十行。門牌要比對多種模式，正式版會多發請求，需要快取。'],
+ ['2-esports','電子競技','一把 3D 巨集鍵盤，每顆鍵帽是一種模式。按 1 到 9 和 0 就能切換，按過的鍵會亮著，往下捲時縮成一排小鍵。','常換模式、習慣用鍵盤的人。','圖片在七種裡最多。旋鈕只是裝飾，沒有功能。'],
+ ['3-terminal','黑客終端','分割窗格的終端機，差異比較、改動密度、改動清單和本次轉換同時在畫面上。可以全用滑鼠，也可以打指令；用滑鼠操作時會顯示對應的指令。','一次要看很多資訊、熟悉命令列的人。','資訊最密，第一次用需要一點時間看懂。'],
+ ['4-manuscript','稿紙','結果寫在稿紙上，改過的字用硃筆，原字留在旁邊的窄欄。可以切換直書，也能逐處檢查和還原。','逐字校對文章的人。','一格一字，同樣的畫面放得下的文字較少。'],
+ ['5-studio','字幕剪輯台','照字幕剪輯軟體的方式排列：時間軸、字幕清單，和可左右拖曳的轉換前後對照。每段字幕上的長短線標出哪些字改過。','處理 SRT、ASS 字幕的人。','純文字只能照段落排，時間軸用處較小。'],
+ ['6-specimen','字樣','把你的文字放到整個畫面大，換模式時直接看到詞怎麼變。四類模式各有一種底色，下方有一詞多寫的對照表。','想一眼看懂各地用詞差別、重視品牌記憶點的人。','大字一次只看一行，長檔案要看旁邊的全文。底色很搶眼，不適合久看。'],
+ ['7-flow','流程台','一條管線從原文通到結果，保護字詞、取代和模組都是線上的一站，點了就地設定。兩側的管子也是縮圖，標出改動的位置。','常用自訂取代和詞語模組、想知道設定在哪一步生效的人。','四個分頁合成一頁，展開設定時文字框會被往下推。'],
+];
+const pages = [['?sample=movie&to=Taiwan#tab-convert-main','轉換結果','result'],['?empty#tab-convert-main','還沒輸入','empty'],['?empty#tab-convert-module','詞語模組','module']];
+jump.innerHTML = demos.map(([d,n],i)=>`<li><a href="#s${i+1}">${i+1}. ${n}</a></li>`).join('');
+list.innerHTML = demos.map(([d,n,about,fit,cost],i)=>`<section class="demo" id="s${i+1}" aria-labelledby="h${i}"><div><h2 id="h${i}">${i+1}. ${n}</h2><p>${about}</p>
+<dl><dt>適合</dt><dd>${fit}</dd><dt>代價</dt><dd>${cost}</dd></dl>
+<div class="go"><a href="${d}/index.html?empty" aria-label="${n}：從頭試用">從頭試用</a><a href="${d}/index.html?sample=movie&amp;to=Taiwan" aria-label="${n}：看轉換結果">看轉換結果</a></div></div>
+<div class="shots">${pages.map(([r,t,f])=>`<a href="${d}/index.html${r.replace(/&/g,'&amp;')}" tabindex="-1" aria-hidden="true"><img src="previews/${i+1}-${f}.webp" width="1360" height="850" alt="" ${i?'loading="lazy"':''}><span>${t}</span></a>`).join('')}<a href="${d}/index.html?sample=article&amp;to=Taiwan" tabindex="-1" aria-hidden="true"><img src="previews/${i+1}-alt.webp" width="1360" height="850" alt="" ${i?'loading="lazy"':''}><span>${i<3?'淺色':'深色'}主題</span></a></div></section>`).join('');
+</script>
+</body>
+</html>

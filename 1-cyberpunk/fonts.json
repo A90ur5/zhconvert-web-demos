@@ -1,0 +1,5 @@
+{
+  "tc.woff2": {"src": "NotoSansTC.ttf", "axes": {"wght": [300, 700]}},
+  "fill.woff2": {"src": "NotoSansSC.ttf", "fill": "NotoSansTC.ttf", "axes": {"wght": [300, 700]}},
+  "oxanium.woff2": {"src": "Oxanium.ttf", "text": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~×", "axes": {"wght": [400, 700]}}
+}

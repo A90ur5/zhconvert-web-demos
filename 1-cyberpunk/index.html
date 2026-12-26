@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex">
+<title>轉換｜繁化姬 第三方網頁版</title>
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<script>
+/* 主題與主視覺在樣式表之前決定，只預載當下需要的一張 */
+(function (d) {
+  try { var t = localStorage.getItem('fh-1-cyberpunk-theme'); if (t === 'dark' || t === 'light') d.dataset.theme = t; } catch (e) {}
+  var sub = /preference|user-replace|module/.test(location.hash), l = document.createElement('link');
+  l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high';
+  l.href = './img/' + (sub ? 'sub-' + d.dataset.theme : 'hero-' + d.dataset.theme + (innerWidth < 700 ? '-m' : '')) + '.webp';
+  document.head.appendChild(l);
+})(document.documentElement);
+</script>
+<link rel="preload" href="./fonts/tc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<a class="skip" href="#main" id="skip">跳到主要內容</a>
+<header class="top" id="top">
+  <a class="brand" href="#tab-convert-main" aria-label="繁化姬 第三方網頁版，回到轉換">
+    <svg viewBox="0 0 36 32" aria-hidden="true"><path class="sl" d="M1 31 10 1h5l-3 30zM35 31 26 1h-5l3 30z"/><path class="tile" d="M15.6 9h4.8v11h-4.8z"/></svg>
+    <b>繁化姬</b><span>第三方網頁版</span></a>
+  <nav id="nav" aria-label="主要分頁"></nav>
+  <div class="tools">
+    <button class="dirty" type="button" data-action="save-settings" id="dirtyBtn" hidden>儲存設定</button>
+    <span id="topLinks"></span>
+    <button class="tl" type="button" id="more">其他連結</button>
+    <button class="ib" id="theme" type="button"></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="view" id="v-main">
+    <h1 class="vh">繁化姬 第三方網頁版：轉換</h1>
+    <section class="hero" id="hero" aria-label="轉換工作區">
+      <div class="stage" aria-hidden="true">
+        <i class="pic mir-l"></i><i class="pic mir-r"></i><i class="pic main"></i>
+        <div id="lits"></div>
+        <svg id="run" viewBox="0 0 2560 1440" preserveAspectRatio="none"><path class="glow" pathLength="1"/><path class="core" pathLength="1"/><path class="frame" d="M940 237 958 218 1009 218 1028 202 1583 202 1620 237 1620 598 1602 616 1552 616 1534 632 975 632 940 598Z"/></svg>
+      </div>
+      <section class="holo" id="holo" aria-label="光幕：目前的改動"></section>
+      <section class="panel p-in" id="pIn" aria-labelledby="inLab">
+        <header class="ph"><h2><label for="text-input" id="inLab">原文</label></h2>
+          <div class="acts"><button type="button" data-action="open-file">開啟檔案</button><button type="button" data-action="clear">清空</button>
+            <button type="button" class="ib" data-action="fullscreen-input" aria-label="全螢幕編輯原文" title="全螢幕"></button></div></header>
+        <div class="ed"><div class="mir" id="mirIn" aria-hidden="true"></div><textarea id="text-input" spellcheck="false" placeholder="貼上文字，或把字幕、文字檔拖到這裡"></textarea></div>
+        <div class="ass" id="ass" hidden></div>
+        <div class="pf"><p class="meta"><span id="inMeta"></span><button type="button" class="lk" data-action="styles">字幕樣式設定</button></p><div class="samples" id="samples"></div></div>
+        <p class="drop" aria-hidden="true">放開就會載入</p>
+        <input type="file" id="file" hidden tabindex="-1" aria-label="選擇檔案">
+      </section>
+      <div class="gates" id="gates" role="group" aria-label="轉換模式，選了就會轉換"></div>
+      <section class="panel r p-out" id="pOut" aria-labelledby="outLab">
+        <header class="ph"><h2><label for="text-output" id="outLab">結果</label><span id="outMode"></span></h2>
+          <div class="acts"><button type="button" class="pri" data-action="copy">複製</button><button type="button" data-action="download">下載</button>
+            <button type="button" class="ib" data-action="fullscreen-output" aria-label="全螢幕編輯結果" title="全螢幕"></button></div></header>
+        <div class="ed"><div class="mir" id="mirOut" aria-hidden="true"></div><textarea id="text-output" spellcheck="false"></textarea><div class="blank" id="blank" tabindex="0" role="region" aria-label="結果區說明"></div></div>
+        <div class="pf" id="outFoot"></div>
+      </section>
+      <p class="floor" id="floor"></p>
+    </section>
+    <div class="room" id="room" hidden>
+      <section class="panel diff" id="diffPanel" aria-labelledby="h-diff">
+        <header class="ph"><h2 id="h-diff">差異比較</h2><div class="seg" id="tpl" role="group" aria-label="輸出樣板"></div>
+          <div class="acts"><button type="button" data-action="screenshot">截圖</button><button type="button" class="ib" data-action="fullscreen-diff" aria-label="全螢幕看差異比較" title="全螢幕"></button></div></header>
+        <div id="sky"></div>
+        <div id="diffNotes"></div>
+        <div id="diff-container" tabindex="0" role="region" aria-label="差異比較內容"></div>
+      </section>
+      <section class="pairs" id="pairs" aria-labelledby="h-pairs"></section>
+      <section class="matrix" id="matrix" aria-labelledby="h-mx"></section>
+      <section class="sum" id="convert-summary" aria-labelledby="h-sum"></section>
+    </div>
+  </div>
+  <div class="view sub" id="v-pref" hidden></div>
+  <div class="view sub" id="v-rep" hidden></div>
+  <div class="view sub" id="v-mod" hidden></div>
+  <noscript><p class="nojs">這個頁面需要 JavaScript。</p></noscript>
+</main>
+<footer class="foot" id="foot"></footer>
+
+<dialog id="full" aria-label="全螢幕"></dialog>
+<dialog id="dlg" aria-labelledby="dlgT"><div id="dlgIn"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="../shared/data.js"></script>
+<script src="../shared/core.js"></script>
+<script src="./app.js"></script>
+<script src="../shared/switcher.js"></script>
+</body>
+</html>
