@@ -1,6 +1,6 @@
 /* 樣式切換條：獨立於各樣式（Shadow DOM），切換時保留目前分頁；輸入與轉換結果由 core.js 以 sessionStorage 保留。 */
 (() => {
-  const demos = [['1-cyberpunk', '賽博朋克'], ['2-esports', '電子競技'], ['3-terminal', '黑客終端'], ['4-manuscript', '稿紙'], ['5-studio', '字幕剪輯台'], ['6-specimen', '字樣'], ['7-flow', '流程台']];
+  const demos = [['1-cyberpunk', '賽博朋克'], ['2-esports', '電子競技'], ['3-terminal', '黑客終端'], ['4-manuscript', '稿紙'], ['5-studio', '字幕剪輯台'], ['6-specimen', '字樣'], ['7-flow', '流程台'], ['8-minimal', '留白']];
   const here = demos.findIndex(([d]) => location.pathname.includes('/' + d)), host = document.createElement('div'), root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `<style>
     .box{position:fixed;z-index:2147483000;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;padding:4px;background:#1b1b1f;color:#fff;border-radius:10px;font:500 13px/1 system-ui,'PingFang TC','Microsoft JhengHei',sans-serif;box-shadow:0 0 0 1px #ffffff40;white-space:nowrap}
